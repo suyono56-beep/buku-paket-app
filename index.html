@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Aplikasi Buku Paket</title>
+</head>
+<body>
+  <h1>Tambah Buku Paket</h1>
+  <form id="formBuku">
+    <input type="text" id="id" placeholder="ID Buku" required><br>
+    <input type="text" id="nama" placeholder="Nama Buku" required><br>
+    <input type="text" id="kategori" placeholder="Kategori" required><br>
+    <input type="text" id="kelas" placeholder="Kelas" required><br>
+    <input type="number" id="jumlah" placeholder="Jumlah" required><br>
+    <button type="submit">Simpan</button>
+  </form>
+
+  <script>
+    const form = document.getElementById('formBuku');
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const data = {
+        action: "tambahBuku",
+        id: document.getElementById('id').value,
+        nama: document.getElementById('nama').value,
+        kategori: document.getElementById('kategori').value,
+        kelas: document.getElementById('kelas').value,
+        jumlah: parseInt(document.getElementById('jumlah').value)
+      };
+
+      const response = await fetch('https://script.google.com/macros/s/AKfycbxGWPNJO9esB7DbvloV9_cPqIbdiVqKwnKoqxpUb3HFPbJKXefHEShylJHqG-0dmBp9kg/exec', {
+        method: 'POST',
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.text();
+      alert(result);
+      form.reset();
+    });
+  </script>
+</body>
+</html>
